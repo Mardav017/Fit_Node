@@ -1,0 +1,109 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 330" width="100%" role="img" aria-label="FitNode Clean MVVM Architecture and Firestore Sync Pipeline">
+  <defs>
+    <filter id="pktGlow" x="-60%" y="-60%" width="220%" height="220%">
+      <feGaussianBlur stdDeviation="3" result="b"/>
+      <feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+  </defs>
+
+  <rect width="1200" height="330" rx="18" fill="#0A0C0B" stroke="#2A342F" stroke-width="1.5"/>
+  <text x="600" y="34" text-anchor="middle" fill="#C6FF00" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11" font-weight="700" letter-spacing="1.6">MVVM ARCHITECTURE • REACTIVE STATEFLOW • ZERO-TRUST FIRESTORE</text>
+
+  <!-- Connection Tracks -->
+  <g stroke="#2A342F" stroke-width="2" fill="none">
+    <line x1="210" y1="150" x2="262" y2="150"/>
+    <line x1="462" y1="150" x2="514" y2="150"/>
+    <line x1="726" y1="150" x2="778" y2="150"/>
+    <line x1="974" y1="150" x2="1018" y2="150"/>
+    <!-- ViewModel -> Isolated Demo Sandbox -->
+    <path d="M 620 218 L 620 250" stroke-dasharray="4 4"/>
+    <!-- Domain -> ViewModel -->
+    <path d="M 876 218 L 876 250 L 726 250" stroke-dasharray="4 4"/>
+  </g>
+
+  <!-- Animated Data Packets -->
+  <circle r="4.5" fill="#C6FF00" filter="url(#pktGlow)">
+    <animate attributeName="cx" values="210;262;462;514;726;778;974;1018" dur="4.2s" repeatCount="indefinite"/>
+    <animate attributeName="cy" values="150;150;150;150;150;150;150;150" dur="4.2s" repeatCount="indefinite"/>
+  </circle>
+  <circle r="3.5" fill="#40C4FF" filter="url(#pktGlow)">
+    <animate attributeName="cx" values="1018;974;778;726;514;462;262;210" dur="4.8s" repeatCount="indefinite"/>
+    <animate attributeName="cy" values="150;150;150;150;150;150;150;150" dur="4.8s" repeatCount="indefinite"/>
+  </circle>
+
+  <!-- Layer Cards -->
+  <g font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif">
+    <!-- Box 1: Auth -->
+    <g transform="translate(36, 78)">
+      <rect width="174" height="140" rx="14" fill="#121614" stroke="#40C4FF" stroke-opacity="0.55" stroke-width="1.4"/>
+      <text x="16" y="26" fill="#40C4FF" font-family="ui-monospace, monospace" font-size="9.5" font-weight="700">IDENTITY LAYER</text>
+      <text x="16" y="50" fill="#F3F6F4" font-size="14" font-weight="800">Google Sign-In</text>
+      <text x="16" y="72" fill="#8F9E96" font-size="11">CredentialManager</text>
+      <text x="16" y="90" fill="#8F9E96" font-size="11">Firebase Auth</text>
+      <text x="16" y="108" fill="#8F9E96" font-size="11">AuthStateListener</text>
+      <rect x="16" y="118" width="122" height="14" rx="4" fill="#1A201D"/>
+      <text x="22" y="128" fill="#40C4FF" font-size="8.5" font-weight="700">No anonymous auth</text>
+    </g>
+
+    <!-- Box 2: Compose UI -->
+    <g transform="translate(262, 78)">
+      <rect width="200" height="140" rx="14" fill="#121614" stroke="#C6FF00" stroke-opacity="0.65" stroke-width="1.4"/>
+      <text x="16" y="26" fill="#C6FF00" font-family="ui-monospace, monospace" font-size="9.5" font-weight="700">COMPOSE M3 UI</text>
+      <text x="16" y="50" fill="#F3F6F4" font-size="14" font-weight="800">Adaptive Shell</text>
+      <text x="16" y="72" fill="#8F9E96" font-size="11">6 Screens + Onboarding</text>
+      <text x="16" y="90" fill="#8F9E96" font-size="11">Active Logger + Summary</text>
+      <text x="16" y="108" fill="#8F9E96" font-size="11">MuscleBodyMap + Gravity</text>
+      <rect x="16" y="118" width="146" height="14" rx="4" fill="#232E00"/>
+      <text x="22" y="128" fill="#DFFF6B" font-size="8.5" font-weight="700">BottomNav / Rail ≥ 700dp</text>
+    </g>
+
+    <!-- Box 3: ViewModel -->
+    <g transform="translate(514, 78)">
+      <rect width="212" height="140" rx="14" fill="#121614" stroke="#C6FF00" stroke-opacity="0.85" stroke-width="1.8"/>
+      <text x="16" y="26" fill="#C6FF00" font-family="ui-monospace, monospace" font-size="9.5" font-weight="700">STATE LAYER</text>
+      <text x="16" y="50" fill="#F3F6F4" font-size="14" font-weight="800">FitNodeViewModel</text>
+      <text x="16" y="72" fill="#8F9E96" font-size="11">StateFlow&lt;UiState&gt;</text>
+      <text x="16" y="90" fill="#8F9E96" font-size="11">Rest &amp; Session Tickers</text>
+      <text x="16" y="108" fill="#8F9E96" font-size="11">Onboarding Gate Logic</text>
+      <rect x="16" y="118" width="166" height="14" rx="4" fill="#232E00"/>
+      <text x="22" y="128" fill="#DFFF6B" font-size="8.5" font-weight="700">Reactive Flow combine()</text>
+    </g>
+
+    <!-- Box 4: Domain Engines -->
+    <g transform="translate(778, 78)">
+      <rect width="196" height="140" rx="14" fill="#121614" stroke="#FFD54F" stroke-opacity="0.65" stroke-width="1.4"/>
+      <text x="16" y="26" fill="#FFD54F" font-family="ui-monospace, monospace" font-size="9.5" font-weight="700">DOMAIN ENGINES</text>
+      <text x="16" y="50" fill="#F3F6F4" font-size="14" font-weight="800">Pure Kotlin Logic</text>
+      <text x="16" y="72" fill="#8F9E96" font-size="11">MuscleImpactEngine (17)</text>
+      <text x="16" y="90" fill="#8F9E96" font-size="11">AnalyticsEngine (Epley 1RM)</text>
+      <text x="16" y="108" fill="#8F9E96" font-size="11">BMI + MET kcal Estimate</text>
+      <rect x="16" y="118" width="146" height="14" rx="4" fill="#332900"/>
+      <text x="22" y="128" fill="#FFD54F" font-size="8.5" font-weight="700">Rule-based, zero mock AI</text>
+    </g>
+
+    <!-- Box 5: Cloud Firestore -->
+    <g transform="translate(1018, 78)">
+      <rect width="146" height="140" rx="14" fill="#121614" stroke="#00E676" stroke-opacity="0.65" stroke-width="1.4"/>
+      <text x="14" y="26" fill="#00E676" font-family="ui-monospace, monospace" font-size="9.5" font-weight="700">CLOUD DB</text>
+      <text x="14" y="50" fill="#F3F6F4" font-size="14" font-weight="800">Firestore</text>
+      <text x="14" y="72" fill="#8F9E96" font-size="10.5">users/{uid}/*</text>
+      <text x="14" y="90" fill="#8F9E96" font-size="10.5">6 collections</text>
+      <text x="14" y="108" fill="#8F9E96" font-size="10.5">firestore.rules</text>
+      <rect x="14" y="118" width="114" height="14" rx="4" fill="#0B2E1E"/>
+      <text x="20" y="128" fill="#00E676" font-size="8.5" font-weight="700">Zero-trust ACL</text>
+    </g>
+
+    <!-- Bottom Isolated Demo Sandbox Pill -->
+    <g transform="translate(500, 250)">
+      <rect width="240" height="54" rx="12" fill="#1A201D" stroke="#FFB74D" stroke-opacity="0.6" stroke-width="1.2" stroke-dasharray="5 3"/>
+      <text x="120" y="22" text-anchor="middle" fill="#FFB74D" font-family="ui-monospace, monospace" font-size="10" font-weight="700">ISOLATED DEMO SANDBOX</text>
+      <text x="120" y="40" text-anchor="middle" fill="#8F9E96" font-size="10.5">In-memory _demoBundle • zero DB writes</text>
+    </g>
+
+    <g transform="translate(768, 250)">
+      <rect width="222" height="54" rx="12" fill="#121614" stroke="#2A342F" stroke-width="1"/>
+      <text x="111" y="22" text-anchor="middle" fill="#40C4FF" font-family="ui-monospace, monospace" font-size="10" font-weight="700">JSON EXPORT / IMPORT</text>
+      <text x="111" y="40" text-anchor="middle" fill="#8F9E96" font-size="10.5">Full backup &amp; restore from Profile</text>
+    </g>
+  </g>
+</svg>

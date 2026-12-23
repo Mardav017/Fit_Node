@@ -205,10 +205,13 @@ fun WorkoutCompletionScreen(
                                 icon = Icons.Filled.Schedule,
                                 modifier = Modifier.weight(1f)
                             )
+                            val totalCompletedReps = remember(workout) {
+                                workout.exercises.sumOf { ex -> ex.sets.filter { it.completed }.sumOf { it.reps } }
+                            }
                             MetricKpiTile(
                                 label = "Total Volume",
                                 value = AnalyticsEngine.formatVolume(workout.totalVolumeKg, unit),
-                                subValue = "${workout.totalReps} total reps",
+                                subValue = "$totalCompletedReps total reps",
                                 icon = Icons.Filled.TrendingUp,
                                 modifier = Modifier.weight(1f)
                             )
