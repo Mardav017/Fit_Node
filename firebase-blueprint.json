@@ -1,0 +1,179 @@
+{
+  "entities": {
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "Private FitNode athlete profile, onboarding preferences, BMI summary, app settings, favorite exercise IDs, and weekly workout schedule.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "description": "Authenticated Firebase UID owning this profile." },
+        "username": { "type": "string", "description": "Athlete display name." },
+        "photoUrl": { "type": "string", "description": "Optional profile photo URL or local URI." },
+        "age": { "type": "integer", "description": "Athlete age in years." },
+        "sex": { "type": "string", "description": "Optional athlete sex selection." },
+        "fitnessGoal": { "type": "string", "description": "Primary training goal label." },
+        "fitnessGoals": { "type": "array", "description": "Multi-selected fitness goals from onboarding." },
+        "experienceLevel": { "type": "string", "description": "Lifting experience level." },
+        "weightUnit": { "type": "string", "enum": ["kg", "lbs"], "description": "Preferred weight unit." },
+        "heightUnit": { "type": "string", "enum": ["cm", "ft_in"], "description": "Preferred height display unit." },
+        "heightCm": { "type": "number", "description": "Athlete height in centimeters." },
+        "bodyWeightKg": { "type": "number", "description": "Current body weight in kilograms." },
+        "bmiValue": { "type": "number", "description": "Calculated BMI screening value." },
+        "bmiCategory": { "type": "string", "description": "Adult BMI category label." },
+        "trainingDaysPerWeek": { "type": "integer", "description": "Target training days per week." },
+        "preferredDurationMin": { "type": "integer", "description": "Preferred workout duration in minutes." },
+        "equipmentAccess": { "type": "array", "description": "Selected gym equipment access options." },
+        "preferredSplit": { "type": "string", "description": "Optional preferred workout split." },
+        "onboardingCompleted": { "type": "boolean", "description": "Whether the user completed initial onboarding." },
+        "darkTheme": { "type": "boolean", "description": "True when dark theme is enabled." },
+        "defaultRestSeconds": { "type": "integer", "description": "Default rest timer duration in seconds." },
+        "autoRestTimer": { "type": "boolean", "description": "Whether rest timer auto-starts on set completion." },
+        "soundEnabled": { "type": "boolean", "description": "Whether rest timer sound alert is enabled." },
+        "vibrationEnabled": { "type": "boolean", "description": "Whether haptic vibration feedback is enabled." },
+        "remindersEnabled": { "type": "boolean", "description": "Whether workout reminders are enabled." },
+        "weekStartDay": { "type": "string", "enum": ["Monday", "Sunday"], "description": "Preferred start day of the week." },
+        "trackedMetrics": { "type": "array", "description": "Selected body measurement metrics to track." },
+        "favoriteExerciseIds": { "type": "array", "description": "List of favorited exercise IDs." },
+        "weeklySchedule": { "type": "object", "description": "Map of weekday keys (MON..SUN) to routine IDs or REST." },
+        "demoSeeded": { "type": "boolean", "description": "Legacy indicator for pre-existing demo records." },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Server creation timestamp written via FieldValue.serverTimestamp()." },
+        "updatedAt": { "type": "string", "format": "date-time", "description": "Server update timestamp written via FieldValue.serverTimestamp()." }
+      },
+      "required": ["userId", "username", "weightUnit", "darkTheme", "defaultRestSeconds", "createdAt", "updatedAt"]
+    },
+    "WorkoutRecord": {
+      "title": "WorkoutRecord",
+      "description": "An active, paused, or completed workout session with nested exercises, sets, estimated calories, and per-muscle impact scores.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "description": "Owner Firebase UID." },
+        "name": { "type": "string", "description": "Workout session name." },
+        "routineId": { "type": "string", "description": "Optional source routine ID." },
+        "startedAtMillis": { "type": "integer", "description": "Session start epoch milliseconds." },
+        "completedAtMillis": { "type": "integer", "description": "Session completion epoch milliseconds (0 while active)." },
+        "durationSeconds": { "type": "integer", "description": "Elapsed active workout duration in seconds." },
+        "status": { "type": "string", "enum": ["ACTIVE", "PAUSED", "COMPLETED"], "description": "Workout status." },
+        "totalSets": { "type": "integer", "description": "Number of completed sets." },
+        "totalVolumeKg": { "type": "number", "description": "Total lifted volume in kg." },
+        "prCount": { "type": "integer", "description": "Number of personal records achieved in this workout." },
+        "estimatedCalories": { "type": "integer", "description": "Rough estimated calories burned during the workout." },
+        "notes": { "type": "string", "description": "Session notes." },
+        "demoData": { "type": "boolean", "description": "True if tagged as legacy demo content." },
+        "exercises": { "type": "array", "description": "Ordered list of logged workout exercises and their sets." },
+        "muscleImpacts": { "type": "array", "description": "Calculated 0-100 activation breakdown across targeted muscle groups." },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Server creation timestamp written via FieldValue.serverTimestamp()." },
+        "updatedAt": { "type": "string", "format": "date-time", "description": "Server update timestamp written via FieldValue.serverTimestamp()." }
+      },
+      "required": ["userId", "name", "startedAtMillis", "durationSeconds", "status", "totalSets", "totalVolumeKg", "exercises", "createdAt", "updatedAt"]
+    },
+    "Routine": {
+      "title": "Routine",
+      "description": "A reusable workout routine template with ordered exercises and target sets/reps.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "description": "Owner Firebase UID." },
+        "name": { "type": "string", "description": "Routine title." },
+        "splitCategory": { "type": "string", "description": "Training split category (e.g., Push, Pull, Legs)." },
+        "targetDays": { "type": "array", "description": "Assigned weekdays." },
+        "targetSets": { "type": "integer", "description": "Total planned sets." },
+        "estimatedMinutes": { "type": "integer", "description": "Estimated session duration in minutes." },
+        "notes": { "type": "string", "description": "Routine notes." },
+        "demoData": { "type": "boolean", "description": "True if tagged as legacy demo content." },
+        "exercises": { "type": "array", "description": "Ordered list of routine exercises and targets." },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Server creation timestamp written via FieldValue.serverTimestamp()." },
+        "updatedAt": { "type": "string", "format": "date-time", "description": "Server update timestamp written via FieldValue.serverTimestamp()." }
+      },
+      "required": ["userId", "name", "splitCategory", "exercises", "createdAt", "updatedAt"]
+    },
+    "CustomExercise": {
+      "title": "CustomExercise",
+      "description": "User-created exercise added to the FitNode exercise library.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "description": "Owner Firebase UID." },
+        "name": { "type": "string", "description": "Exercise name." },
+        "primaryMuscle": { "type": "string", "description": "Primary target muscle group." },
+        "secondaryMuscles": { "type": "array", "description": "Secondary muscles engaged." },
+        "equipment": { "type": "string", "description": "Required equipment." },
+        "movementType": { "type": "string", "enum": ["Compound", "Isolation"], "description": "Movement classification." },
+        "difficulty": { "type": "string", "enum": ["Beginner", "Intermediate", "Advanced"], "description": "Difficulty tier." },
+        "startingPosition": { "type": "string", "description": "Setup cue." },
+        "executionSteps": { "type": "array", "description": "Ordered execution steps." },
+        "commonMistakes": { "type": "array", "description": "Common form mistakes." },
+        "tips": { "type": "array", "description": "Coaching tips." },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Server creation timestamp written via FieldValue.serverTimestamp()." },
+        "updatedAt": { "type": "string", "format": "date-time", "description": "Server update timestamp written via FieldValue.serverTimestamp()." }
+      },
+      "required": ["userId", "name", "primaryMuscle", "equipment", "movementType", "difficulty", "createdAt", "updatedAt"]
+    },
+    "BodyMeasurement": {
+      "title": "BodyMeasurement",
+      "description": "Private date-stamped body metrics and optional local progress photo reference.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "description": "Owner Firebase UID." },
+        "dateMillis": { "type": "integer", "description": "Measurement date in epoch milliseconds." },
+        "bodyWeightKg": { "type": "number", "description": "Body weight in kg." },
+        "bodyFatPercent": { "type": "number", "description": "Body fat percentage." },
+        "chestCm": { "type": "number", "description": "Chest circumference in cm." },
+        "waistCm": { "type": "number", "description": "Waist circumference in cm." },
+        "hipsCm": { "type": "number", "description": "Hips circumference in cm." },
+        "armsCm": { "type": "number", "description": "Arm circumference in cm." },
+        "thighsCm": { "type": "number", "description": "Thigh circumference in cm." },
+        "calvesCm": { "type": "number", "description": "Calf circumference in cm." },
+        "photoUri": { "type": "string", "description": "Optional private device photo URI." },
+        "notes": { "type": "string", "description": "Measurement notes." },
+        "demoData": { "type": "boolean", "description": "True if tagged as legacy demo content." },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Server creation timestamp written via FieldValue.serverTimestamp()." },
+        "updatedAt": { "type": "string", "format": "date-time", "description": "Server update timestamp written via FieldValue.serverTimestamp()." }
+      },
+      "required": ["userId", "dateMillis", "createdAt", "updatedAt"]
+    },
+    "PersonalRecord": {
+      "title": "PersonalRecord",
+      "description": "Historical personal record achieved on an exercise.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "description": "Owner Firebase UID." },
+        "exerciseId": { "type": "string", "description": "Exercise identifier." },
+        "exerciseName": { "type": "string", "description": "Exercise display name." },
+        "recordType": { "type": "string", "enum": ["MAX_WEIGHT", "MAX_REPS", "MAX_SET_VOLUME", "EST_1RM", "TOTAL_VOLUME"], "description": "Category of PR." },
+        "newValue": { "type": "number", "description": "New record value." },
+        "previousValue": { "type": "number", "description": "Previous record value." },
+        "weightKg": { "type": "number", "description": "Weight lifted in kg." },
+        "reps": { "type": "integer", "description": "Reps performed." },
+        "achievedAtMillis": { "type": "integer", "description": "Timestamp achieved in epoch milliseconds." },
+        "workoutId": { "type": "string", "description": "Originating workout ID." },
+        "demoData": { "type": "boolean", "description": "True if tagged as legacy demo content." },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Server creation timestamp written via FieldValue.serverTimestamp()." },
+        "updatedAt": { "type": "string", "format": "date-time", "description": "Server update timestamp written via FieldValue.serverTimestamp()." }
+      },
+      "required": ["userId", "exerciseId", "exerciseName", "recordType", "newValue", "previousValue", "achievedAtMillis", "createdAt", "updatedAt"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/UserProfile" },
+      "description": "Per-user profile, onboarding preferences, settings, favorites, and weekly schedule."
+    },
+    "/users/{userId}/workouts/{workoutId}": {
+      "schema": { "$ref": "#/entities/WorkoutRecord" },
+      "description": "User's active, paused, and completed workout logs with saved muscle impacts."
+    },
+    "/users/{userId}/routines/{routineId}": {
+      "schema": { "$ref": "#/entities/Routine" },
+      "description": "User's custom and template workout routines."
+    },
+    "/users/{userId}/custom_exercises/{exerciseId}": {
+      "schema": { "$ref": "#/entities/CustomExercise" },
+      "description": "User-created custom exercises."
+    },
+    "/users/{userId}/measurements/{measurementId}": {
+      "schema": { "$ref": "#/entities/BodyMeasurement" },
+      "description": "Private body tracking measurement entries."
+    },
+    "/users/{userId}/personal_records/{recordId}": {
+      "schema": { "$ref": "#/entities/PersonalRecord" },
+      "description": "Personal records achieved by the user."
+    }
+  }
+}

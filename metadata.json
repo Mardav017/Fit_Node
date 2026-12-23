@@ -1,0 +1,6 @@
+{
+  "name": "FitNode",
+  "description": "Personal gym and workout tracking companion for logging sets, reps, weights, routines, personal records, body measurements, and training analytics.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
